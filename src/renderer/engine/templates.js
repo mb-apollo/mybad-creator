@@ -86,14 +86,15 @@ function battleBus(ctx, box, o = {}) {
   const dir = o.dir ?? 1, tw = box.w * (o.trailLen ?? 1.1), th = box.h * 0.3, a = (o.rot || 0) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
   const rx = box.w * ((dir > 0 ? 0.3 : 0.7) - 0.5), ry = box.h * ((o.trailY ?? 0.78) - 0.5);
   const px = box.x + box.w / 2 + rx * ca - ry * sa, py = box.y + box.h / 2 + rx * sa + ry * ca, d = -dir * tw / 2;   // arrière du bus, puis centre de la traînée derrière lui
-  const trail = o.trail === false ? null : effect({ name: 'Traînée du Battle Bus', effect: 'trail', dir, color: '$glow', amount: o.trail ?? 0.6, themed: true,
+  const trail = o.trail === false ? null : effect({ name: 'Traînée du Battle Bus', busFx: true, effect: 'trail', dir, color: '$glow', amount: o.trail ?? 0.6, themed: true,
     x: px + d * ca - tw / 2, y: py + d * sa - th / 2, w: tw, h: th, rot: o.rot || 0 });
   // halo de lumière doux derrière le bus (le détache du fond, comme un éclairage d'atmosphère)
-  const clouds = o.clouds === false ? null : effect({ name: 'Halo du Battle Bus', effect: 'glow', color: '$glow', amount: (o.clouds ?? 0.3) * 0.9, themed: true,
+  const clouds = o.clouds === false ? null : effect({ name: 'Halo du Battle Bus', busFx: true, effect: 'glow', color: '$glow', amount: (o.clouds ?? 0.3) * 0.9, themed: true,
     x: box.x - box.w * 0.15, y: box.y + box.h * 0.05, w: box.w * 1.3, h: box.h * 1.0 });
   return [trail, clouds, {
     type: 'model', name: 'Battle Bus', model: 'g:fortnite:battlebus', ...box, rot: o.rot || 0,
-    rotY: o.rotY ?? (dir > 0 ? 58 : -58),   // rotY > 0 : l'avant du bus regarde vers la droite camPitch: o.camPitch ?? -4, roll: o.roll ?? 0, pitch: o.pitch ?? 0, zoom3d: 1, target: 0.5, fov: o.fov ?? 30, frame: 'all', anim: 0, animTime: 0,
+    rotY: o.rotY ?? (dir > 0 ? 58 : -58),   // rotY > 0 : l'avant du bus regarde vers la droite
+    camPitch: o.camPitch ?? -4, roll: o.roll ?? 0, pitch: o.pitch ?? 0, zoom3d: 1, target: 0.5, fov: o.fov ?? 30, frame: 'all', anim: 0, animTime: 0,
     ...JSON.parse(JSON.stringify(BUS_LIGHT)), reflect: false, contact: false, opacity: o.opacity,
     fx: { glow: { on: true, color: '$glow', blur: 36, opacity: o.glow ?? 0.32 } },
   }].filter(Boolean);

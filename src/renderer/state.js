@@ -1,7 +1,7 @@
 // État central de l'éditeur : document, sélection, historique, bibliothèque et notifications.
 import { newDocument, applyTemplate, FORMATS, THEMES, TEXT_DEFAULTS, DEFAULT_FONTS } from './engine/render.js';
 import { TEMPLATES } from './engine/templates.js';
-import { setDocFonts, uid, migrateFade } from './engine/scene.js';
+import { setDocFonts, uid, migrateFade, dropOrphanBusFx } from './engine/scene.js';
 import { versHeliance } from './renom.js';
 
 export const API = window.studio || null;
@@ -47,7 +47,7 @@ export function normalize(d) {
   const doc = { ...base, ...d, T: { ...TEXT_DEFAULTS, ...d.T }, fonts: { ...DEFAULT_FONTS, ...(d.fonts || {}) }, theme: { ...base.theme, ...(d.theme || {}) }, assets: d.assets || {} };
   if (!FORMATS[doc.fmt]) doc.fmt = '4x5';
   if (!TEMPLATES[doc.tpl]) doc.tpl = 'roster'; // modèle retiré (ex. « Nouveau roster ») : les calques sont gardés
-  doc.layers = d.layers.map(L => migrateFade({ id: L.id || uid(), ...L }));
+  doc.layers = dropOrphanBusFx(d.layers.map(L => migrateFade({ id: L.id || uid(), ...L })));   // traînée / halo restés sans leur Battle Bus : retirés
   // projets d'avant l'effet « Éclaircie » : on l'ajoute juste avant le bloom pour que les réglages de Finition s'appliquent
   const bloom = doc.layers.findIndex(L => L.effect === 'bloom');
   if (bloom >= 0 && !doc.layers.some(L => L.effect === 'lift')) {

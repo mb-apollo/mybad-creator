@@ -1,7 +1,7 @@
 // Zone de travail : affichage, zoom, outils, sélection, poignées de transformation et repères magnétiques.
 import { S, emit, on, change, select, toggleSelect, layerById, selected, toast } from './state.js';
 import { renderDoc } from './engine/render.js';
-import { layerBox, uid, EMBLEM_RATIO } from './engine/scene.js';
+import { layerBox, uid, EMBLEM_RATIO, dropOrphanBusFx } from './engine/scene.js';
 import { maskCanvas, paintableMask, stamp, commitMask, clearMask, maskKey } from './engine/mask.js';
 
 const view = { s: 0.5, ox: 0, oy: 0, fit: true };
@@ -397,7 +397,7 @@ function createAt(tool, p, r) {
 export function deleteSelected() {
   const ids = S.sel.filter(id => !layerById(id)?.locked);
   if (!ids.length) return;
-  change(d => { d.layers = d.layers.filter(L => !ids.includes(L.id)); }, { immediate: true });
+  change(d => { d.layers = dropOrphanBusFx(d.layers.filter(L => !ids.includes(L.id))); }, { immediate: true });   // le bus part avec sa traînée et son halo
   select([]);
 }
 export function duplicateSelected(offset = true) {

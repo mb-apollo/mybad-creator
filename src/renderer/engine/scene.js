@@ -655,11 +655,19 @@ export function renderScene(canvas, doc, env0) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
   const env = { ...env0, W, H, u: Math.min(W, H * 0.8) / 1080, theme: doc.theme, T: doc.T, fin: finOf(doc) };
+  const busOn = doc.layers.some(isBusModel);
   for (const L of doc.layers) {
+    if (!busOn && isBusFx(L)) continue;   // traînée et halo du Battle Bus : jamais seuls, sans le bus (supprimé ou masqué)
     try { renderLayer(ctx, L, env); } catch (e) { console.error('calque', L.name, e); }
   }
   return canvas;
 }
+// Effets attachés au Battle Bus (busFx ; les affiches d'avant ce repère sont reconnues au nom du calque).
+export const BUS_MODEL = 'g:fortnite:battlebus';
+export const isBusModel = L => L.type === 'model' && L.model === BUS_MODEL && L.visible !== false;
+export const isBusFx = L => L.type === 'effect' && (L.busFx || /^(Traînée|Halo) du Battle Bus$/.test(L.name || ''));
+// Supprimer le bus supprime aussi sa traînée et son halo.
+export const dropOrphanBusFx = layers => layers.some(L => L.type === 'model' && L.model === BUS_MODEL) ? layers : layers.filter(L => !isBusFx(L));
 
 // Haute définition : on rend à 2× en mettant à l'échelle tout le document.
 export function scaledDoc(doc, k) {

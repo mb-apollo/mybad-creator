@@ -1,3 +1,4 @@
-- Les modèles 3D de base (agents Valorant, voitures Rocket League, skins Fortnite et Battle Bus) s'installent tout seuls au lancement : plus besoin de passer par la Bibliothèque
-- Quand de nouveaux modèles sont mis en ligne, ils se téléchargent d'eux-mêmes en arrière-plan et les affiches se mettent à jour à la fin
-- Fortnite rejoint Valorant et Rocket League : skins Renegade Raider, Aura et Jonesy, Battle Bus sur les affiches, affiches « Drop » et « Top 1 », Studio de poses par jeu
+- Fortnite : la traînée et le halo du Battle Bus ne restent plus seuls sur l'affiche quand le bus est supprimé ou masqué ; supprimer le bus les retire aussi
+- Les affiches où il ne restait que la traînée sont nettoyées à l'ouverture
+- Battle Bus : les réglages de caméra du modèle (cadrage, angle, focale) sont de nouveau appliqués
+- Rappel 2.34.1 : les modèles 3D de base s'installent et se mettent à jour tout seuls au lancement
